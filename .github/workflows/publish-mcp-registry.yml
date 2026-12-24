@@ -1,0 +1,24 @@
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io).
+# Run it by hand: Actions → "Publish to MCP Registry" → Run workflow.
+# Bump "version" in server.json before every new publish.
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Validate
+        run: ./mcp-publisher validate server.json
+      - name: Log in (GitHub OIDC, no secrets needed)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
+      - name: Show the listing
+        run: curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TeaAD6/changelog-api"
