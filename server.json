@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.TeaAD6/changelog-api",
+  "description": "Store, search and publish release notes from AI tools.",
+  "version": "1.1.0",
+  "repository": { "url": "https://github.com/TeaAD6/changelog-api", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://changelog-api.adelateasestak.workers.dev/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Bearer API key (clk_...), Starter or Pro plan", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}

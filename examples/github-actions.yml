@@ -1,0 +1,23 @@
+# Publish your GitHub release notes to Changelog API on every release.
+# Repository secrets needed: CHANGELOG_KEY (clk_...) and CHANGELOG_PROJECT (project id).
+name: Publish release notes
+on:
+  release:
+    types: [published]
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send to Changelog API
+        env:
+          KEY: ${{ secrets.CHANGELOG_KEY }}
+          PROJECT: ${{ secrets.CHANGELOG_PROJECT }}
+          VERSION: ${{ github.event.release.tag_name }}
+          TITLE: ${{ github.event.release.name }}
+          BODY: ${{ github.event.release.body }}
+        run: |
+          payload=$(jq -n --arg p "$PROJECT" --arg v "$VERSION" --arg t "${TITLE:-$VERSION}" --arg c "$BODY" \
+            '{project_id:$p, version:$v, title:$t, content:$c}')
+          id=$(curl -sf -X POST https://changelog-api.adelateasestak.workers.dev/v1/changelogs -H "Authorization: Bearer $KEY" \
+            -H "Content-Type: application/json" -d "$payload" | jq -r .id)
+          curl -sf -X POST https://changelog-api.adelateasestak.workers.dev/v1/changelogs/$id/publish -H "Authorization: Bearer $KEY"
