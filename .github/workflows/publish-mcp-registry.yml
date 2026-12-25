@@ -1,9 +1,15 @@
 # Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io).
-# Run it by hand: Actions → "Publish to MCP Registry" → Run workflow.
+# Runs by itself when server.json changes on main, or by hand: Actions → "Publish to MCP Registry" → Run workflow.
 # Bump "version" in server.json before every new publish.
 name: Publish to MCP Registry
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [server.json, .github/workflows/publish-mcp-registry.yml]
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
 permissions:
   id-token: write
   contents: read
@@ -19,6 +25,6 @@ jobs:
       - name: Log in (GitHub OIDC, no secrets needed)
         run: ./mcp-publisher login github-oidc
       - name: Publish
-        run: ./mcp-publisher publish
+        run: ./mcp-publisher publish || ./mcp-publisher publish --skip-existing
       - name: Show the listing
         run: curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TeaAD6/teaship"
