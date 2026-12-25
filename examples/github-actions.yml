@@ -1,4 +1,4 @@
-# Publish your GitHub release notes to Changelog API on every release.
+# Publish your GitHub release notes to Teaship on every release.
 # Repository secrets needed: CHANGELOG_KEY (clk_...) and CHANGELOG_PROJECT (project id).
 name: Publish release notes
 on:
@@ -8,7 +8,7 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     steps:
-      - name: Send to Changelog API
+      - name: Send to Teaship
         env:
           KEY: ${{ secrets.CHANGELOG_KEY }}
           PROJECT: ${{ secrets.CHANGELOG_PROJECT }}

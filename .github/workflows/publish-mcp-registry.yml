@@ -21,4 +21,4 @@ jobs:
       - name: Publish
         run: ./mcp-publisher publish
       - name: Show the listing
-        run: curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TeaAD6/changelog-api"
+        run: curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TeaAD6/teaship"

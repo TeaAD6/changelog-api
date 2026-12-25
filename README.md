@@ -1,6 +1,6 @@
-# Changelog API
+# Teaship
 
-Store, search and publish release notes from your code, CI or AI tools.
+**The release notes API.** Store, search and publish release notes from your code, CI or AI tools.
 
 - **REST API**: projects, draft entries, publish, full-text search, a feed per project.
 - **MCP server** (Streamable HTTP): AI assistants can create, publish and search
